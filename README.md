@@ -30,4 +30,3 @@ Disables child-first scheduling so newly spawned threads don't preempt their par
 
 ## Notes
 - The Mali GPU path (`13000000.mali`) is specific to certain MediaTek platforms — verify the path on your device before flashing
-- Disabling MTK low-power features will slightly increase idle power consumption; this module is optimized for performance, not battery life
