@@ -26,9 +26,3 @@ echo 1 > /proc/sys/kernel/sched_sync_hint_enable
 echo 64 > /proc/sys/kernel/sched_util_clamp_min
 echo 1024 > /proc/sys/kernel/sched_util_clamp_max
 echo 32 > /proc/sys/kernel/sched_nr_migrate
-
-#Tweak Low Power Mode
-echo 0 > /proc/mtk_lpm/lpm/rc/dram/enable
-echo 0 > /proc/mtk_lpm/lpm/rc/syspll/enable
-echo 0 > /proc/mtk_lpm/lpm/rc/bus26m/enable
-echo 0 > /proc/mtk_lpm/lpm/rc/cpu-buck-ldo/enable
