@@ -12,9 +12,6 @@ Forces the GPU to stay powered on at all times (`always_on` power policy), elimi
 ### CPU scheduler (CFS)
 Disables child-first scheduling so newly spawned threads don't preempt their parent, reducing context switch noise. Energy-aware and C-state-aware scheduling are both turned off — useful on gaming or performance workloads where the kernel's power-saving heuristics cause more jank than they save. Scheduler latency is set to 8 ms with a minimum granularity of 1 ms, striking a balance between throughput and responsiveness. Wakeup granularity is set to 1.5 ms to prevent newly woken threads from immediately preempting a running one. Migration cost is set to 50 µs to discourage excessive cross-core task bouncing. The RT scheduler gets 95% of each 1-second period (`sched_rt_runtime_us 950000`), giving real-time threads like audio and input nearly full priority. Sync hints are enabled so the scheduler respects inter-thread synchronization signals. Utility clamping is configured with a minimum of 64 and a maximum of 1024, preventing the scheduler from starving threads that need consistent CPU frequency. Task migration batch size is set to 32 for smoother load balancing under multi-threaded workloads.
 
-### Low power mode (MediaTek)
-Disables three MediaTek-specific low-power residency (RC) features: DRAM self-refresh gating, system PLL shutdown, and bus clock (26 MHz) gating. These are idle-state power optimizations that can introduce unpredictable re-entry latency when the system wakes from a brief idle period. Disabling them keeps clocks and memory active, trading a small amount of idle power for more consistent wakeup latency — particularly beneficial during gaming or any sustained interactive session.
-
 ---
 
 ## Compatibility
